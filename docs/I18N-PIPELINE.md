@@ -19,6 +19,10 @@
 - Hot updates pass the scan's default include pattern to `processSheetFile` when none is specified. Core resolves both glob and regex filters relative to Vite's root. Mixed includes require both a matching glob and a matching regex.
 - Options come from `spreadsheet-i18n`; `nuxt.ts` registers the Vite and Webpack plugins, `astro.ts` pushes the Vite plugin, the rest are `createXPlugin(unpluginFactory)` one-liners.
 
+## CLI development
+
+`pnpm -F ssic cli` and the CLI tests resolve `spreadsheet-i18n` from the sibling source tree through TypeScript paths. The built CLI imports the npm dependency. Check the [release order](./RELEASING.md#release-order) before shipping a change that uses new converter features.
+
 ## cwd / path rules
 
 - `scanConvert`/`processSheetFile` default `cwd` to `resolve()`; string globs resolve against `cwd`, but RegExps are tested against the path **relative to `cwd`** (differs from the old `unplugin-sheet-i18n`; covered by `libs/spreadsheet-i18n/test/_realUse/scanConvertCwd`).

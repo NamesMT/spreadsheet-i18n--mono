@@ -1,6 +1,9 @@
 {
   "extends": "@local/tsconfig/base.json",
   "compilerOptions": {
+    "paths": {
+      "spreadsheet-i18n": ["../spreadsheet-i18n/src/index.ts"]
+    },
     "types": [
       "vitest"
     ]

@@ -31,3 +31,9 @@ it.each([
   expect(() => run(`--${option}`, value)).toThrow(`--${option}`)
   expect(readdirSync(cwd)).toEqual(['A.csv'])
 })
+
+it('exits unsuccessfully when the output directory is a file', () => {
+  writeFileSync(join(cwd, 'out'), 'keep me')
+  expect(() => run()).toThrow(/EEXIST|ENOTDIR/)
+  expect(readFileSync(join(cwd, 'out'), 'utf8')).toBe('keep me')
+})
