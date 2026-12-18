@@ -30,6 +30,8 @@
 
 ## Usage
 
+Use Node.js 20.19+ on the 20.x line or Node.js 22.12 and newer. The Nuxt adapter supports Nuxt Kit 3.21.11+ on 3.x and 4.6.4+ on 4.x.
+
 ### Install package
 
 ```sh

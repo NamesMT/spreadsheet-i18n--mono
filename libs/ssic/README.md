@@ -1,6 +1,6 @@
 <div align="center">
 
-<h1>Spreadsheet Command-Line Internalization Tool</h1>
+<h1>Spreadsheet Command-Line Internationalization Tool</h1>
 
 <h3>Easily convert CSV/XLSX/ODS to JSON from your terminal</h3>
 
@@ -42,6 +42,8 @@ npx ssic -i locales/i18nSheet.csv -o dist/locales/
 # To see all options:
 npx ssic --help
 ```
+
+Use `--localesMatcher "^en$"` for a bare pattern or `--localesMatcher "/^EN$/i"` for a case-insensitive match. Choose `--keyStyle flat` or `--keyStyle nested`. With `--outDir`, use `--preserveStructure parent`, `nested`, or `prefixed` to keep source directories. `true` means `parent` and `false` flattens the output.
 
 ## License
 

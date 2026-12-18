@@ -81,7 +81,7 @@
     "dist"
   ],
   "engines": {
-    "node": ">=20"
+    "node": "^20.19.0 || >=22.12.0"
   },
   "scripts": {
     "lint": "eslint .",
@@ -94,10 +94,10 @@
   },
   "peerDependencies": {
     "@farmfe/core": ">=1.7.11",
-    "@nuxt/kit": "^3.21.11",
-    "@nuxt/schema": "^3.21.11",
+    "@nuxt/kit": "^3.21.11 || ^4.6.4",
+    "@nuxt/schema": "^3.21.11 || ^4.6.4",
     "esbuild": "*",
-    "rollup": "^3.30.0",
+    "rollup": "^3.30.0 || ^4.0.0",
     "vite": ">=7.0.4",
     "webpack": "^5.110.3"
   },
@@ -125,23 +125,23 @@
     }
   },
   "dependencies": {
-    "spreadsheet-i18n": "^0.3.8",
-    "unplugin": "^2.3.11"
+    "spreadsheet-i18n": "^0.3.14",
+    "unplugin": "^3.8.0"
   },
   "devDependencies": {
     "@local/tsconfig": "workspace:*",
-    "@nuxt/kit": "^3.21.11",
-    "@nuxt/schema": "^3.21.11",
-    "@rollup/pluginutils": "^5.4.0",
-    "@types/node": "^22.20.2",
-    "@vitest/coverage-v8": "^3.2.7",
-    "eslint": "^9.31.0",
-    "rollup": "^4.63.2",
-    "tsdown": "^0.23.0",
-    "tsx": "^4.23.13",
-    "typescript": "~5.8.3",
-    "vite": "^6.4.3",
-    "vitest": "^3.2.7",
-    "webpack": "^5.110.3"
+    "@nuxt/kit": "^4.7.1",
+    "@nuxt/schema": "^4.7.1",
+    "@rollup/pluginutils": "^5.6.1",
+    "@types/node": "^22.20.8",
+    "@vitest/coverage-v8": "^4.1.12",
+    "eslint": "^9.39.5",
+    "rollup": "^4.71.1",
+    "tsdown": "^0.23.10",
+    "tsx": "^4.23.16",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.4",
+    "vitest": "^4.1.12",
+    "webpack": "^5.114.0"
   }
 }

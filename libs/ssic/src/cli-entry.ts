@@ -123,6 +123,23 @@ const main = defineCommand({
     },
   },
   async run({ args }) {
+    if (args.keyStyle !== 'flat' && args.keyStyle !== 'nested')
+      throw new Error('Expected --keyStyle flat or nested')
+
+    const structure = args.preserveStructure
+    if (structure !== undefined && !['parent', 'nested', 'prefixed', 'true', 'false'].includes(structure))
+      throw new Error('Expected --preserveStructure parent, nested, prefixed, true or false')
+
+    let localesMatcher: RegExp
+    try {
+      const value = args.localesMatcher
+      const literal = /^\/(.*)\/([a-z]*)$/i.exec(value)
+      localesMatcher = literal ? new RegExp(literal[1], literal[2]) : new RegExp(value)
+    }
+    catch (cause) {
+      throw new Error('Invalid --localesMatcher regular expression', { cause })
+    }
+
     const argsToOptions = {
       ...args,
       include: Array.isArray(args.include)
@@ -131,9 +148,10 @@ const main = defineCommand({
       exclude: Array.isArray(args.exclude)
         ? args.exclude.map(parsePossibleRegExp)
         : parsePossibleRegExp(args.exclude),
-      localesMatcher: parsePossibleRegExp(args.localesMatcher),
+      localesMatcher,
+      preserveStructure: structure === 'true' || structure === 'false' ? structure === 'true' : structure,
       cwd: args.cwd ?? resolve(),
-    } as typeof args & Pick<Options, 'keyStyle' | 'localesMatcher' | 'preserveStructure'>
+    } as Options
 
     await scanConvert(argsToOptions, args.cwd)
   },

@@ -128,6 +128,6 @@ Paths are relative to this repo's root; three packages have their own `src/`, so
 ## Gotchas
 
 - `dist/` is gitignored but may already exist — a stale copy is not a build result.
-- `ssic` has no `test/`, so its `check` gate runs no tests even though `vitest.config.ts` includes `test/**`.
+- Run `pnpm -F ssic check` to exercise the CLI against temporary CSV fixtures.
 - `shamefully-hoist=true` in `.npmrc` is intentional; do not "fix" it.
 - Conventional commits (`feat:`, `fix:`, `chore:`, …) — the changelogs derive from them.

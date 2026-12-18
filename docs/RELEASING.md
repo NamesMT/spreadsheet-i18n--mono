@@ -23,7 +23,7 @@ npx -y repo-release@latest --pkg="$PACKAGE" [-r "$VERSION" | --bump] --release -
 ```
 
 - Job: checkout `fetch-depth: 0`, pnpm, Node 24, `npm i -g npm@latest` (trusted publishing needs npm >= 11.5.1), then the steps above; `concurrency: release`, `cancel-in-progress: false`; permissions `contents: write` + `id-token: write`.
-- `release-target.mjs`: resolves packages with `pnpm -r list --depth -1 --json` (unknown name → error listing them), strips one leading `v`, requires `\d+\.\d+\.\d+(-[0-9A-Z.-]+)?`, and requires the version to be greater than the one on disk. Emits `path=` and `publish=` (`false` when `"private": true`).
+- `release-target.mjs`: resolves packages with `pnpm -r list --depth -1 --json` (unknown name → error listing them), rejects a leading `v`, requires `\d+\.\d+\.\d+(-[0-9A-Z.-]+)?`, and requires the version to be greater than the one on disk. Emits `path=` and `publish=` (`false` when `"private": true`).
 - An explicit `version` goes to `-r` only; only a missing version adds `--bump`. `--bump`/`--release` are what write `package.json` and touch git.
 - `dry-run` with an empty `version` fails the job (repo-release would only prompt) — a dry run needs an explicit version.
 - `--publish` is added only when the `publish` input is `true` **and** the resolved target is not private.
@@ -39,5 +39,5 @@ npx -y repo-release@latest --pkg="$PACKAGE" [-r "$VERSION" | --bump] --release -
 ## Release order
 
 - `spreadsheet-i18n` first — no internal dependencies.
-- Then `unplugin-spreadsheet-i18n` and `ssic`, in any order; each depends only on `spreadsheet-i18n: ^0.3.8`.
+- Then `unplugin-spreadsheet-i18n` and `ssic`, in any order; each depends only on `spreadsheet-i18n: ^0.3.14`.
 - Internal ranges are caret, not `workspace:*`: a core release stays compatible inside `^0.3.x`; a core major needs the dependents' ranges updated.
