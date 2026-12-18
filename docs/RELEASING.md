@@ -49,6 +49,6 @@ Each library uses `prepack` to build from source for both `npm pack` and `npm pu
 ## Release order
 
 - `spreadsheet-i18n` first — no internal dependencies.
-- Before shipping `ssic`, raise its minimum `spreadsheet-i18n` version to the release containing `failOnError`. Version 0.3.14 ignores that option.
-- Then `unplugin-spreadsheet-i18n` and `ssic`, in any order; each depends only on `spreadsheet-i18n: ^0.3.14`.
-- Internal ranges are caret, not `workspace:*`: a core release stays compatible inside `^0.3.x`; a core major needs the dependents' ranges updated.
+- Publish a stable `spreadsheet-i18n` 0.4.x before publishing `ssic`. The CLI needs `failOnError` so a failed conversion returns a nonzero exit code. The workflow checks npm before creating the CLI release commit and tag.
+- Local development links the CLI to the workspace core. Run `pnpm -F spreadsheet-i18n build` before running the compiled CLI locally. The npm tarball declares `^0.4.0`.
+- `unplugin-spreadsheet-i18n` can ship independently. It still supports the 0.3.x core.

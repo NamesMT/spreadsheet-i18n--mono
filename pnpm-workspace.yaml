@@ -3,6 +3,8 @@ packages:
   - libs/*
   - locals/*
 overrides:
+  # Develop against the local core while npm consumers use the declared release range.
+  ssic>spreadsheet-i18n: link:./libs/spreadsheet-i18n
   deep-equal: npm:@nolyfill/deep-equal@^1.0.44
   is-generator-function: npm:@nolyfill/is-generator-function@^1.0.44
   safe-buffer: npm:@nolyfill/safe-buffer@^1.0.44

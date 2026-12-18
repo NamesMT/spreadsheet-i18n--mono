@@ -92,6 +92,12 @@ jobs:
           npm pack --pack-destination "$out"
           pnpm exec publint --strict "$out"/*.tgz
 
+      - name: Confirm the CLI core dependency is available on npm
+        if: inputs.package == 'ssic' && inputs.publish && !inputs.dry-run
+        run: |
+          range=$(node -p "require('./libs/ssic/package.json').dependencies['spreadsheet-i18n']")
+          npm view "spreadsheet-i18n@$range" version
+
       - name: Changelog, version bump, commit, tag and release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

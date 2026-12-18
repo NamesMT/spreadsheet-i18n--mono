@@ -163,6 +163,7 @@ settings:
   excludeLinksFromLockfile: false
 
 overrides:
+  ssic>spreadsheet-i18n: link:./libs/spreadsheet-i18n
   deep-equal: npm:@nolyfill/deep-equal@^1.0.44
   is-generator-function: npm:@nolyfill/is-generator-function@^1.0.44
   safe-buffer: npm:@nolyfill/safe-buffer@^1.0.44
@@ -268,8 +269,8 @@ importers:
         specifier: ^2.0.3
         version: 2.0.3
       spreadsheet-i18n:
-        specifier: ^0.3.14
-        version: 0.3.14
+        specifier: link:../spreadsheet-i18n
+        version: link:../spreadsheet-i18n
     devDependencies:
       '@local/tsconfig':
         specifier: workspace:*
