@@ -16,7 +16,7 @@
 
 - `buildStart` calls `scanConvert(options, cwd)`; Vite additionally calls `processSheetFile` from `handleHotUpdate`.
 - `cwd` starts as `resolve()` (`process.cwd()`) and Vite's `configResolved` replaces it with `config.root`.
-- The HMR filter is Vite's `createFilter(options?.include, options?.exclude)`; with both unset it matches every changed file, so editing a non-sheet file still reaches `processSheetFile` and logs `Unexpected extension`.
+- Hot updates pass the scan's default include pattern to `processSheetFile` when none is specified. Core resolves both glob and regex filters relative to Vite's root. Mixed includes require both a matching glob and a matching regex.
 - Options come from `spreadsheet-i18n`; `nuxt.ts` registers the Vite and Webpack plugins, `astro.ts` pushes the Vite plugin, the rest are `createXPlugin(unpluginFactory)` one-liners.
 
 ## cwd / path rules

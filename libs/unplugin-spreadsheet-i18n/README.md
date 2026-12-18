@@ -32,6 +32,8 @@
 
 Use Node.js 20.19+ on the 20.x line or Node.js 22.12 and newer. The Nuxt adapter supports Nuxt Kit 3.21.11+ on 3.x and 4.6.4+ on 4.x.
 
+Vite hot updates use the same sheet selection as the initial build. By default, only `i18n.csv`, `i18n.dsv` and `i18n.tsv` are converted. Set `include` to a glob such as `locales/*.csv` to select other names. Glob and regular expression filters use paths relative to the Vite project root.
+
 ### Install package
 
 ```sh

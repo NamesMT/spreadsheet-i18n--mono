@@ -1,13 +1,14 @@
 import type { UnpluginFactory } from 'unplugin'
 import type { Options } from './types'
 import { resolve } from 'pathe'
-import { processSheetFile, scanConvert } from 'spreadsheet-i18n'
+import { defaultOptionsObject, processSheetFile, scanConvert } from 'spreadsheet-i18n'
 import { createUnplugin } from 'unplugin'
-import { createFilter } from 'vite'
 
 export const unpluginFactory: UnpluginFactory<Options | undefined> = (options) => {
   let cwd = resolve()
-  const filter = createFilter(options?.include, options?.exclude)
+  // A direct processSheetFile call accepts any file by default. Use the scan
+  // default here and let the converter resolve patterns against Vite's root.
+  const include = options?.include ?? defaultOptionsObject.include
 
   return {
     name: 'unplugin-spreadsheet-i18n',
@@ -17,10 +18,11 @@ export const unpluginFactory: UnpluginFactory<Options | undefined> = (options) =
         cwd = resolve(config.root)
       },
       async handleHotUpdate({ file }) {
+        if (include === '' || (Array.isArray(include) && !include.length))
+          return
         await processSheetFile({
           filePath: file,
-          options,
-          filter,
+          options: { ...options, include },
           cwd,
         })
       },
