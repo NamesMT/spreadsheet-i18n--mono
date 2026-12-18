@@ -1,6 +1,27 @@
 # Changelog
 
 
+## spreadsheet-i18n@0.4.0
+
+[compare changes](https://github.com/NamesMT/spreadsheet-i18n--mono/compare/spreadsheet-i18n@0.3.14...spreadsheet-i18n@0.4.0)
+
+### 🚀 Enhancements
+
+- Let conversions reject I/O failures and enable it for ssic ([080ad4c](https://github.com/NamesMT/spreadsheet-i18n--mono/commit/080ad4c))
+
+### 🩹 Fixes
+
+- ⚠️  Validate CLI options, guard release tags and upgrade to unplugin 3 with Nuxt 4 support ([80aad3b](https://github.com/NamesMT/spreadsheet-i18n--mono/commit/80aad3b))
+- Build and validate all three npm tarballs before tagging releases ([7f3338f](https://github.com/NamesMT/spreadsheet-i18n--mono/commit/7f3338f))
+
+#### ⚠️ Breaking Changes
+
+- ⚠️  Validate CLI options, guard release tags and upgrade to unplugin 3 with Nuxt 4 support ([80aad3b](https://github.com/NamesMT/spreadsheet-i18n--mono/commit/80aad3b))
+
+### ❤️ Contributors
+
+- Trung Dang ([@NamesMT](https://github.com/NamesMT))
+
 ## spreadsheet-i18n@0.3.14
 
 [compare changes](https://github.com/NamesMT/spreadsheet-i18n--mono/compare/spreadsheet-i18n@0.3.13...spreadsheet-i18n@0.3.14)
