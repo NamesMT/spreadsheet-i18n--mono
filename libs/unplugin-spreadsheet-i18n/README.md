@@ -151,8 +151,8 @@ build({
 [npm-downloads-href]: https://npmjs.com/package/unplugin-spreadsheet-i18n
 [codecov-src]: https://img.shields.io/codecov/c/gh/namesmt/unplugin-spreadsheet-i18n--mono/main?labelColor=18181B&color=F0DB4F&flag=unplugin-spreadsheet-i18n
 [codecov-href]: https://codecov.io/gh/namesmt/unplugin-spreadsheet-i18n--mono
-[license-src]: https://img.shields.io/github/license/namesmt/unplugin-spreadsheet-i18n.svg?labelColor=18181B&color=F0DB4F
-[license-href]: https://github.com/namesmt/unplugin-spreadsheet-i18n/blob/main/LICENSE
+[license-src]: https://img.shields.io/github/license/NamesMT/spreadsheet-i18n--mono.svg?labelColor=18181B&color=F0DB4F
+[license-href]: https://github.com/NamesMT/spreadsheet-i18n--mono/blob/main/LICENSE
 [bundlejs-src]: https://img.shields.io/bundlejs/size/unplugin-spreadsheet-i18n?labelColor=18181B&color=F0DB4F
 [bundlejs-href]: https://bundlejs.com/?q=unplugin-spreadsheet-i18n
 [TypeDoc-src]: https://img.shields.io/badge/Check_out-TypeDoc---?labelColor=18181B&color=F0DB4F

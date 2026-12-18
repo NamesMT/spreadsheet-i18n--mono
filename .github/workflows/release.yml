@@ -7,10 +7,8 @@ name: Release
 #     `package.json`, commits it, tags `<package>@<version>`, pushes, creates the GitHub release
 #     and — for a package that is not `"private"` — publishes it to npm
 #
-# This is deliberately a base pipeline: one package per run, no workspace build. A package that
-# needs a build declares its own publish hook that `npm publish` runs — `prepublishOnly` here (see
-# each `libs/*` package.json), or `prepack` if you prefer. Anything more elaborate — coordinated
-# multi-package releases, extra artifacts — belongs in its own workflow.
+# The selected package builds through prepack for both the preview and npm publish.
+# Validate the actual tarball before repo-release writes a tag or pushes a commit.
 #
 # Publishing uses npm trusted publishing (OIDC, no token): configure it once per published package
 # on npmjs.com → the package → Settings → Trusted Publisher, naming this repository and the
@@ -85,6 +83,14 @@ jobs:
 
       - name: Lint, types and tests
         run: pnpm run check
+
+      - name: Build and validate the npm tarball
+        if: steps.target.outputs.publish == 'true' && (inputs.publish || inputs.dry-run)
+        working-directory: ${{ steps.target.outputs.path }}
+        run: |
+          out=$(mktemp -d)
+          npm pack --pack-destination "$out"
+          pnpm exec publint --strict "$out"/*.tgz
 
       - name: Changelog, version bump, commit, tag and release
         env:

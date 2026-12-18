@@ -30,7 +30,7 @@ function parsePossibleRegExp(value?: string): undefined | string | RegExp {
 const main = defineCommand({
   meta: {
     name: 'ssic',
-    description: 'Spreadsheet command-line internalization tool',
+    description: 'Spreadsheet command-line internationalization tool',
   },
   args: {
     cwd: {

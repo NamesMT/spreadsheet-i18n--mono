@@ -71,8 +71,8 @@ await scanConvert(options, scanDir)
 [npm-downloads-href]: https://npmjs.com/package/spreadsheet-i18n
 [codecov-src]: https://img.shields.io/codecov/c/gh/namesmt/spreadsheet-i18n--mono/main?labelColor=18181B&color=F0DB4F&flag=spreadsheet-i18n
 [codecov-href]: https://codecov.io/gh/namesmt/spreadsheet-i18n--mono
-[license-src]: https://img.shields.io/github/license/namesmt/spreadsheet-i18n.svg?labelColor=18181B&color=F0DB4F
-[license-href]: https://github.com/namesmt/spreadsheet-i18n/blob/main/LICENSE
+[license-src]: https://img.shields.io/github/license/NamesMT/spreadsheet-i18n--mono.svg?labelColor=18181B&color=F0DB4F
+[license-href]: https://github.com/NamesMT/spreadsheet-i18n--mono/blob/main/LICENSE
 [bundlejs-src]: https://img.shields.io/bundlejs/size/spreadsheet-i18n?labelColor=18181B&color=F0DB4F
 [bundlejs-href]: https://bundlejs.com/?q=spreadsheet-i18n
 [TypeDoc-src]: https://img.shields.io/badge/Check_out-TypeDoc---?labelColor=18181B&color=F0DB4F

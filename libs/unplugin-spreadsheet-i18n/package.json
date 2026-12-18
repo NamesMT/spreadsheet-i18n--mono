@@ -23,7 +23,7 @@
     "csv",
     "dsv",
     "i18n",
-    "internalization",
+    "internationalization",
     "localization",
     "localize",
     "unplugin",
@@ -90,7 +90,7 @@
     "quickcheck": "pnpm run lint && pnpm run test:types",
     "check": "pnpm lint && pnpm test:types && vitest run --coverage",
     "build": "tsdown",
-    "prepublishOnly": "pnpm run build"
+    "prepack": "pnpm run build"
   },
   "peerDependencies": {
     "@farmfe/core": ">=1.7.11",

@@ -28,7 +28,17 @@ npx -y repo-release@latest --pkg="$PACKAGE" [-r "$VERSION" | --bump] --release -
 - `dry-run` with an empty `version` fails the job (repo-release would only prompt) — a dry run needs an explicit version.
 - `--publish` is added only when the `publish` input is `true` **and** the resolved target is not private.
 - repo-release then writes `<pkg>/CHANGELOG.md`, bumps `<pkg>/package.json`, commits, tags `<pkg>@<version>`, pushes, creates the GitHub release and publishes to npm; it commits as `github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>`.
-- One run releases ONE package and the pipeline never builds the workspace. `dist/` is gitignored while `files: ["dist"]`, so a package needing a build must declare its own hook: the three libs use `"prepublishOnly": "pnpm run build"` (tsdown); `prepack` works too.
+### Check a package before releasing
+
+For a public package, both **dry-run** and **publish** build and inspect the npm tarball before creating a tag. Run the same check from the package directory locally, for example from `libs/ssic`.
+
+```sh
+out=$(mktemp -d)
+npm pack --pack-destination "$out"
+pnpm exec publint --strict "$out"/*.tgz
+```
+
+Each library uses `prepack` to build from source for both `npm pack` and `npm publish`. The preview uses the version on disk. Publishing builds again after the version bump. Only the selected package is packed.
 
 ## Trusted publishers (npm)
 

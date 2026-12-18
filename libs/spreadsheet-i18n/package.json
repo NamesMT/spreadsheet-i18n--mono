@@ -23,7 +23,7 @@
     "csv",
     "dsv",
     "i18n",
-    "internalization",
+    "internationalization",
     "localization",
     "localize"
   ],
@@ -51,7 +51,7 @@
     "quickcheck": "pnpm run lint && pnpm run test:types",
     "check": "pnpm lint && pnpm test:types && vitest run --coverage",
     "build": "tsdown",
-    "prepublishOnly": "pnpm run build"
+    "prepack": "pnpm run build"
   },
   "dependencies": {
     "@e965/xlsx": "^0.20.3",

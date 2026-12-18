@@ -57,8 +57,8 @@ Use `--localesMatcher "^en$"` for a bare pattern or `--localesMatcher "/^EN$/i"`
 [npm-downloads-href]: https://npmjs.com/package/ssic
 [codecov-src]: https://img.shields.io/codecov/c/gh/namesmt/spreadsheet-i18n--mono/main?labelColor=18181B&color=F0DB4F&flag=ssic
 [codecov-href]: https://codecov.io/gh/namesmt/spreadsheet-i18n--mono
-[license-src]: https://img.shields.io/github/license/namesmt/ssic.svg?labelColor=18181B&color=F0DB4F
-[license-href]: https://github.com/namesmt/ssic/blob/main/LICENSE
+[license-src]: https://img.shields.io/github/license/NamesMT/spreadsheet-i18n--mono.svg?labelColor=18181B&color=F0DB4F
+[license-href]: https://github.com/NamesMT/spreadsheet-i18n--mono/blob/main/LICENSE
 [bundlejs-src]: https://img.shields.io/bundlejs/size/ssic?labelColor=18181B&color=F0DB4F
 [bundlejs-href]: https://bundlejs.com/?q=ssic
 [jsDocs-src]: https://img.shields.io/badge/Check_out-jsDocs.io---?labelColor=18181B&color=F0DB4F

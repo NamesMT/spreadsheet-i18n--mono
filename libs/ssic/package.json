@@ -2,7 +2,7 @@
   "name": "ssic",
   "type": "module",
   "version": "0.1.4",
-  "description": "Spreadsheet command-line internalization tool, convert CSV/XLSX/ODS to JSON",
+  "description": "Spreadsheet command-line internationalization tool, convert CSV/XLSX/ODS to JSON",
   "author": "NamesMT <dangquoctrung123@gmail.com>",
   "license": "Apache-2.0",
   "funding": "https://github.com/sponsors/namesmt",
@@ -23,7 +23,7 @@
     "csv",
     "dsv",
     "i18n",
-    "internalization",
+    "internationalization",
     "localization",
     "localize"
   ],
@@ -42,7 +42,7 @@
     "quickcheck": "pnpm run lint && pnpm run test:types",
     "check": "pnpm lint && pnpm test:types && vitest run --coverage",
     "build": "tsdown",
-    "prepublishOnly": "pnpm run build"
+    "prepack": "pnpm run build"
   },
   "dependencies": {
     "citty": "^0.1.6",
