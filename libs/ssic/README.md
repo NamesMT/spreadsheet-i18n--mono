@@ -45,6 +45,8 @@ npx ssic --help
 
 Use `--localesMatcher "^en$"` for a bare pattern or `--localesMatcher "/^EN$/i"` for a case-insensitive match. Choose `--keyStyle flat` or `--keyStyle nested`. With `--outDir`, use `--preserveStructure parent`, `nested`, or `prefixed` to keep source directories. `true` means `parent` and `false` flattens the output.
 
+The CLI requests `failOnError` from the converter so scan, input and output errors stop the command with a nonzero exit status. This requires a version of `spreadsheet-i18n` that supports the option. A scan with no matches still succeeds.
+
 ## License
 
 [![License][license-src]][license-href]

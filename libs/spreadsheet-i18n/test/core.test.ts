@@ -97,6 +97,23 @@ describe('core Functions', () => {
       mockedFsUtils.readCsvFile.mockResolvedValue(`KEY,en\ntest.key,Test Value`)
     })
 
+    it('propagates the original read error in failOnError mode', async () => {
+      const failure = new Error('permission denied')
+      mockedFsUtils.readCsvFile.mockRejectedValueOnce(failure)
+      await expect(coreFunctions.processSheetFile({
+        filePath: testFilePath,
+        options: { failOnError: true },
+      })).rejects.toBe(failure)
+      expect(mockedFsUtils.outputWriteMerge).not.toHaveBeenCalled()
+    })
+
+    it('rejects a disabled spreadsheet format in failOnError mode', async () => {
+      await expect(coreFunctions.processSheetFile({
+        filePath: resolve(testRootDir, 'data.xlsx'),
+        options: { failOnError: true },
+      })).rejects.toThrow('XLSX processing is not enabled')
+    })
+
     it('should read CSV, process content, and output JSON files', async () => {
       const options: Options = {}
       await coreFunctions.processSheetFile({ filePath: testFilePath, options, cwd: testRootDir })
@@ -346,6 +363,26 @@ describe('core Functions', () => {
 
       expect(mockedLogger.info).toHaveBeenCalledWith('[sheetI18n] No files matched the specified patterns after all filters.')
       expect(mockedFsUtils.readCsvFile).not.toHaveBeenCalled()
+    })
+
+    it('propagates glob errors when requested', async () => {
+      const failure = new Error('cannot scan directory')
+      mockedTinyGlobby.mockRejectedValueOnce(failure)
+      await expect(coreFunctions.scanConvert({ failOnError: true })).rejects.toBe(failure)
+    })
+
+    it('stops after the first failed output only when requested', async () => {
+      const failure = new Error('disk full')
+      const files = [resolve(defaultScanDir, 'a.csv'), resolve(defaultScanDir, 'b.csv')]
+      mockedTinyGlobby.mockResolvedValue(files)
+      mockedFsUtils.readCsvFile.mockResolvedValue('KEY,en\nkey,value')
+      mockedFsUtils.outputWriteMerge.mockRejectedValueOnce(failure)
+      await expect(coreFunctions.scanConvert({ include: '*.csv', failOnError: true })).rejects.toBe(failure)
+      expect(mockedFsUtils.readCsvFile).toHaveBeenCalledTimes(1)
+
+      mockedFsUtils.outputWriteMerge.mockRejectedValueOnce(failure)
+      await coreFunctions.scanConvert({ include: '*.csv' })
+      expect(mockedFsUtils.readCsvFile).toHaveBeenCalledTimes(3)
     })
 
     it('should handle glob errors gracefully', async () => {

@@ -49,5 +49,6 @@ Each library uses `prepack` to build from source for both `npm pack` and `npm pu
 ## Release order
 
 - `spreadsheet-i18n` first — no internal dependencies.
+- Before shipping `ssic`, raise its minimum `spreadsheet-i18n` version to the release containing `failOnError`. Version 0.3.14 ignores that option.
 - Then `unplugin-spreadsheet-i18n` and `ssic`, in any order; each depends only on `spreadsheet-i18n: ^0.3.14`.
 - Internal ranges are caret, not `workspace:*`: a core release stays compatible inside `^0.3.x`; a core major needs the dependents' ranges updated.

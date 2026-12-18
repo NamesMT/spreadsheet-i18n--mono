@@ -59,6 +59,8 @@ const scanDir = 'locales' // Optionally set a start point for scanning
 await scanConvert(options, scanDir)
 ```
 
+For CI, set `failOnError: true` in `scanConvert` or `processSheetFile` options. Scanning, unsupported inputs, reads and writes then reject on the first failure. The default logs these errors and continues where possible. Completed writes stay on disk.
+
 ## License
 
 [![License][license-src]][license-href]

@@ -221,40 +221,27 @@ export async function processSheetFile({
   const parsedPath = parse(filePath)
   consola.info(`[sheetI18n] Processing: ${relative(cwd, filePath)}`)
 
-  const allowedExtensions = ['.csv', '.dsv', '.tsv']
-  const spreadsheetExtensions = ['.xls', '.xlsx', '.xlsm', '.xlsb', '.ods', '.fods']
-  if (resolvedOptions.xlsx) {
-    allowedExtensions.push(...spreadsheetExtensions)
-  }
-
-  if (!allowedExtensions.includes(parsedPath.ext.toLowerCase())) {
-    consola.error(
-      `[sheetI18n] Unexpected extension: ${filePath}${spreadsheetExtensions.includes(parsedPath.ext.toLowerCase()) && !resolvedOptions.xlsx
-        ? '. XLSX processing is not enabled. Set `xlsx: true` in options.'
-        : ''
-      }`,
-    )
+  const extension = parsedPath.ext.toLowerCase()
+  const isText = ['.csv', '.dsv', '.tsv'].includes(extension)
+  const isSpreadsheet = ['.xls', '.xlsx', '.xlsm', '.xlsb', '.ods', '.fods'].includes(extension)
+  if (!isText && !(isSpreadsheet && resolvedOptions.xlsx)) {
+    const hint = isSpreadsheet ? '. XLSX processing is not enabled. Set `xlsx: true` in options.' : ''
+    const message = `[sheetI18n] Unexpected extension: ${filePath}${hint}`
+    if (resolvedOptions.failOnError)
+      throw new Error(message)
+    consola.error(message)
     return
   }
 
   let fileContentString: string
   try {
-    if (['.csv', '.dsv', '.tsv'].includes(parsedPath.ext.toLowerCase())) {
-      fileContentString = await readCsvFile(filePath, resolvedOptions.delimiter)
-    }
-    else if (spreadsheetExtensions.includes(parsedPath.ext.toLowerCase())) {
-      if (!resolvedOptions.xlsx) {
-        consola.error(`[sheetI18n] XLSX file (${filePath}) found but 'xlsx' option is false.`)
-        return
-      }
-      fileContentString = readXlsxFile(filePath)
-    }
-    else {
-      consola.error(`[sheetI18n] File type not supported for ${filePath}`)
-      return
-    }
+    fileContentString = isText
+      ? await readCsvFile(filePath, resolvedOptions.delimiter)
+      : readXlsxFile(filePath)
   }
   catch (error: any) {
+    if (resolvedOptions.failOnError)
+      throw error
     consola.error(`[sheetI18n] Error reading file ${filePath}: ${error.message}`)
     return
   }
@@ -282,6 +269,8 @@ export async function processSheetFile({
       consola.info(`[sheetI18n] Generated: ${relative(resolvedOptions.outDir ?? cwd, outputPath)}`)
     }
     catch (error: any) {
+      if (resolvedOptions.failOnError)
+        throw error
       consola.error(`[sheetI18n] Error writing JSON output to ${outputPath}: ${error.message}`)
     }
   }
@@ -293,6 +282,8 @@ export async function processSheetFile({
       consola.info(`[sheetI18n] Generated (special): ${relative(resolvedOptions.outDir ?? cwd, outputPath)}`)
     }
     catch (error: any) {
+      if (resolvedOptions.failOnError)
+        throw error
       consola.error(`[sheetI18n] Error writing special output to ${outputPath}: ${error.message}`)
     }
   }
@@ -344,6 +335,8 @@ export async function scanConvert(options?: Options, cwd?: string): Promise<void
     consola.debug(`[sheetI18n] Files after globbing (${globsToSearch.join(', ')} in ${cwd}): ${JSON.stringify(files)}`)
   }
   catch (error: any) {
+    if (resolvedOptions.failOnError)
+      throw error
     consola.error(`[sheetI18n] Error during globbing: ${error.message}`)
     return // Stop if globbing fails
   }

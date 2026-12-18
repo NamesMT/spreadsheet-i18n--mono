@@ -3,6 +3,9 @@ import type { ParseConfig } from 'papaparse'
 export type FilterPattern = ReadonlyArray<string | RegExp> | string | RegExp | null
 
 export interface Options {
+  /** Reject on scan, input or output errors instead of logging and continuing. Defaults to false. */
+  failOnError?: boolean
+
   /**
    * Glob patterns, regex, or string to include files for processing.
    *

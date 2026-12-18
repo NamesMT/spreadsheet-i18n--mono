@@ -142,6 +142,7 @@ const main = defineCommand({
 
     const argsToOptions = {
       ...args,
+      failOnError: true,
       include: Array.isArray(args.include)
         ? args.include.map(parsePossibleRegExp)
         : parsePossibleRegExp(args.include),
