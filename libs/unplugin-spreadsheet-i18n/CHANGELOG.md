@@ -1,6 +1,26 @@
 # Changelog
 
 
+## unplugin-spreadsheet-i18n@0.5.0
+
+[compare changes](https://github.com/NamesMT/spreadsheet-i18n--mono/compare/unplugin-spreadsheet-i18n@0.4.1...unplugin-spreadsheet-i18n@0.5.0)
+
+### 🩹 Fixes
+
+- Wire the full `check` gate the docs already describe ([c352e47](https://github.com/NamesMT/spreadsheet-i18n--mono/commit/c352e47))
+- ⚠️  Validate CLI options, guard release tags and upgrade to unplugin 3 with Nuxt 4 support ([80aad3b](https://github.com/NamesMT/spreadsheet-i18n--mono/commit/80aad3b))
+- Build and validate all three npm tarballs before tagging releases ([7f3338f](https://github.com/NamesMT/spreadsheet-i18n--mono/commit/7f3338f))
+- Match Vite hot updates against the same sheet patterns as builds ([cc70203](https://github.com/NamesMT/spreadsheet-i18n--mono/commit/cc70203))
+
+#### ⚠️ Breaking Changes
+
+- ⚠️  Validate CLI options, guard release tags and upgrade to unplugin 3 with Nuxt 4 support ([80aad3b](https://github.com/NamesMT/spreadsheet-i18n--mono/commit/80aad3b))
+
+### ❤️ Contributors
+
+- Trung Dang ([@NamesMT](https://github.com/NamesMT))
+- NamesMT ([@NamesMT](https://github.com/NamesMT))
+
 ## unplugin-spreadsheet-i18n@0.4.1
 
 [compare changes](https://github.com/NamesMT/spreadsheet-i18n--mono/compare/unplugin-spreadsheet-i18n@0.4.0...unplugin-spreadsheet-i18n@0.4.1)
