@@ -1,6 +1,34 @@
 # Changelog
 
 
+## ssic@0.2.0
+
+[compare changes](https://github.com/NamesMT/spreadsheet-i18n--mono/compare/ssic@0.1.4...ssic@0.2.0)
+
+### 🚀 Enhancements
+
+- Let conversions reject I/O failures and enable it for ssic ([080ad4c](https://github.com/NamesMT/spreadsheet-i18n--mono/commit/080ad4c))
+
+### 🩹 Fixes
+
+- Wire the full `check` gate the docs already describe ([c352e47](https://github.com/NamesMT/spreadsheet-i18n--mono/commit/c352e47))
+- ⚠️  Validate CLI options, guard release tags and upgrade to unplugin 3 with Nuxt 4 support ([80aad3b](https://github.com/NamesMT/spreadsheet-i18n--mono/commit/80aad3b))
+- Build and validate all three npm tarballs before tagging releases ([7f3338f](https://github.com/NamesMT/spreadsheet-i18n--mono/commit/7f3338f))
+- Require failOnError support in published ssic and check npm before tagging ([ac6f5c3](https://github.com/NamesMT/spreadsheet-i18n--mono/commit/ac6f5c3))
+
+### ✅ Tests
+
+- Exercise ssic against workspace source and catch failed output writes ([110e12b](https://github.com/NamesMT/spreadsheet-i18n--mono/commit/110e12b))
+
+#### ⚠️ Breaking Changes
+
+- ⚠️  Validate CLI options, guard release tags and upgrade to unplugin 3 with Nuxt 4 support ([80aad3b](https://github.com/NamesMT/spreadsheet-i18n--mono/commit/80aad3b))
+
+### ❤️ Contributors
+
+- Trung Dang ([@NamesMT](https://github.com/NamesMT))
+- NamesMT ([@NamesMT](https://github.com/NamesMT))
+
 ## ssic@0.1.4
 
 [compare changes](https://github.com/NamesMT/spreadsheet-i18n--mono/compare/ssic@0.1.3...ssic@0.1.4)
