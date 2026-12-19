@@ -4,24 +4,20 @@ on:
   # Runs on pushes & prs targeting the default branch
   push:
     branches: [main]
-    paths: [libs/spreadsheet-i18n/**]
   pull_request:
     branches: [main]
-    paths: [libs/spreadsheet-i18n/**]
 
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   quickcheck:
     uses: ./.github/workflows/quickcheck.yml
-    secrets: inherit
   test_codecov:
     needs: [quickcheck]
-
-    env:
-      TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
-      TURBO_TEAM: ${{ vars.TURBO_TEAM }}
 
     runs-on: ${{ matrix.os }}
 
@@ -33,10 +29,12 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Setup actions/cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             .turbo
@@ -50,13 +48,13 @@ jobs:
           run_install: false
 
       - name: Setup Node ${{ matrix.node }}
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node }}
           cache: pnpm
 
       - name: Install dependencies
-        run: pnpm i
+        run: pnpm install --frozen-lockfile
 
       - name: Test (w/ coverage report)
         run: pnpm -F spreadsheet-i18n test run --coverage
