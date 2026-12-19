@@ -11,7 +11,9 @@ try {
   const script = 'scripts/release-target.mjs'
   fs.copyFileSync(new URL('./release-target.mjs', import.meta.url), path.join(root, script))
   fs.writeFileSync(path.join(root, 'package.json'), JSON.stringify({ name: 'fixture', version: '1.0.0-rc.2', private: true }))
-  fs.writeFileSync(path.join(root, 'pnpm-workspace.yaml'), 'packages: []\n')
+  fs.writeFileSync(path.join(root, 'pnpm-workspace.yaml'), 'packages: ["apps/*"]\n')
+  fs.mkdirSync(path.join(root, 'apps/example'), { recursive: true })
+  fs.writeFileSync(path.join(root, 'apps/example/package.json'), JSON.stringify({ name: '@fixture/example', version: '0.0.0' }))
 
   const env = { ...process.env }
   for (const name of ['GIT_DIR', 'GIT_WORK_TREE', 'GIT_INDEX_FILE', 'GIT_COMMON_DIR'])
@@ -41,6 +43,23 @@ try {
   assert.equal(duplicate.status, 1)
   assert.match(duplicate.stderr, /already exists/)
   assert.equal(duplicate.stdout, '')
+
+  const publishable = spawnSync(process.execPath, [script, '@fixture/example', '0.1.0'], { cwd: root, env, encoding: 'utf8' })
+  assert.equal(publishable.status, 0, publishable.stderr)
+  assert.equal(publishable.stdout.trim(), 'path=apps/example\npublish=true')
+
+  const retry = (name, version) => spawnSync(process.execPath, [script, name, version, '--publish-only'], { cwd: root, env, encoding: 'utf8' })
+  assert.match(retry('fixture', '1.0.0-rc.2').stderr, /public package/)
+  assert.match(retry('@fixture/example', '0.1.0').stderr, /current version/)
+  assert.match(retry('@fixture/example', '0.0.0').stderr, /missing release tag/)
+  git('tag', '@fixture/example@0.0.0')
+  const ready = retry('@fixture/example', '0.0.0')
+  assert.equal(ready.status, 0, ready.stderr)
+  assert.equal(ready.stdout, publishable.stdout)
+  fs.writeFileSync(path.join(root, 'shared.js'), 'export const changed = true')
+  git('add', 'shared.js')
+  git('-c', 'user.name=Fixture', '-c', 'user.email=test@example.org', 'commit', '--no-gpg-sign', '-qm', 'change shared code')
+  assert.match(retry('@fixture/example', '0.0.0').stderr, /source differs/)
 
   const automatic = run('')
   assert.equal(automatic.status, 0, automatic.stderr)

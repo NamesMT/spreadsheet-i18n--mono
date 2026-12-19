@@ -12,6 +12,7 @@ Per package, manual: **Actions → Release → Run workflow**. Only `release.yml
 | `version` | string | empty | bare `1.2.3` or `1.2.3-rc.1`, no leading `v`; empty = bump from the commits |
 | `publish` | boolean | `true` | publish to npm; forced off for a `"private": true` package |
 | `dry-run` | boolean | `false` | stop before committing, pushing, releasing and publishing |
+| `publish-only` | boolean | `false` | Verify an existing release and retry only npm. |
 
 ## Pipeline
 
@@ -52,3 +53,9 @@ Each library uses `prepack` to build from source for both `npm pack` and `npm pu
 - Publish a stable `spreadsheet-i18n` 0.4.x before publishing `ssic`. The CLI needs `failOnError` so a failed conversion returns a nonzero exit code. The workflow checks npm before creating the CLI release commit and tag.
 - Local development links the CLI to the workspace core. Run `pnpm -F spreadsheet-i18n build` before running the compiled CLI locally. The npm tarball declares `^0.4.0`.
 - `unplugin-spreadsheet-i18n` can ship independently. It still supports the 0.3.x core.
+
+## Retrying an npm upload
+
+Check npm for the exact version and any pending approvals first. Allow time for registry indexing. If publication failed after the GitHub release, select the same public package and its current version on `main`, enable **publish** and **publish-only**, and start with **dry-run** checked. Clear **dry-run** to upload. Prereleases use `next`.
+
+The retry requires an existing public GitHub release, a reachable tag and an unpublished version. It refuses changed source anywhere in the workspace except the release workflow. It skips the changelog, version bump, commit, tag and GitHub release steps.
