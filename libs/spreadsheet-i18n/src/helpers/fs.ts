@@ -1,8 +1,9 @@
 import type { ResolvedOptions } from '#src/core.js'
 import type { WriteFileOptions } from 'node:fs'
 import { Buffer } from 'node:buffer'
+import { readFileSync } from 'node:fs'
 import { access, mkdir, readFile, writeFile } from 'node:fs/promises'
-import { readFile as xlsxReadFile, utils as xlsxUtils } from '@e965/xlsx'
+import { read as xlsxRead, utils as xlsxUtils } from '@e965/xlsx'
 import { consola } from 'consola'
 import { defu } from 'defu'
 import Papa from 'papaparse'
@@ -30,7 +31,7 @@ export async function readCsvFile(filePath: string, delimiter?: ResolvedOptions[
  */
 export function readXlsxFile(filePath: string): string {
   try {
-    const workbook = xlsxReadFile(filePath)
+    const workbook = xlsxRead(readFileSync(filePath), { type: 'buffer' })
     let jsonData: Record<string, any>[] = []
     for (const sheet of Object.values(workbook.Sheets)) {
       jsonData = jsonData.concat(xlsxUtils.sheet_to_json(sheet))

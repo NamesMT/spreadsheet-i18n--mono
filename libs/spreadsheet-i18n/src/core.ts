@@ -3,7 +3,6 @@ import { createFilter } from '@rollup/pluginutils'
 import { consola } from 'consola'
 import { defu } from 'defu'
 import { isAbsolute, parse, relative, resolve } from 'pathe'
-import { process } from 'std-env'
 import { glob } from 'tinyglobby'
 import {
   outputFile,
@@ -357,19 +356,3 @@ export async function scanConvert(options?: Options, cwd?: string): Promise<void
 
   consola.info('[sheetI18n] Scan and convert finished.')
 }
-
-// IIFE for async setup of xlsx fs
-(async () => {
-  try {
-    if (typeof process !== 'undefined' && process.versions?.node) {
-      const nodeFsModule = await import('node:fs')
-      const xlsxModule = await import('@e965/xlsx')
-      if (nodeFsModule && xlsxModule && typeof xlsxModule.set_fs === 'function') {
-        xlsxModule.set_fs(nodeFsModule.default || nodeFsModule)
-      }
-    }
-  }
-  catch (error) {
-    consola.debug('[sheetI18n] Could not set fs for xlsx. This is expected if not in Node.js or xlsx is not used.', error instanceof Error ? error.message : String(error))
-  }
-})()
