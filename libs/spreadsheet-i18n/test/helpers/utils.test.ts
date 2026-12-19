@@ -392,3 +392,9 @@ describe('helper Utilities - utils.ts', () => {
     })
   })
 })
+
+it.each(['flat', 'nested'] as const)('preserves zero and false in %s translations', (keyStyle) => {
+  const records = [{ KEY: 'count', en: 0 }, { KEY: 'enabled', en: false }, { KEY: 'empty', en: '' }]
+  expect(transformToI18n({ records, keyCol: 'KEY', valueCol: 'en', keyStyle }))
+    .toEqual({ count: '0', enabled: 'false' })
+})

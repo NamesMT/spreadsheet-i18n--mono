@@ -21,7 +21,7 @@ export function replacePunctuationSpace(str: string): string {
  * Checks if a cell value is effectively empty.
  */
 export function isEmptyCell(cellValue: unknown, quoteChar: string = '"'): boolean {
-  if (!cellValue)
+  if (cellValue == null || cellValue === '')
     return true
 
   if (typeof cellValue === 'string' && quoteChar && cellValue === quoteChar.repeat(2))
