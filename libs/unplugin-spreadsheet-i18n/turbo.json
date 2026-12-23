@@ -1,0 +1,9 @@
+{
+  "extends": ["//"],
+  "tasks": {
+    "check": { "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/libs/spreadsheet-i18n/src/**"] },
+    "quickcheck": { "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/libs/spreadsheet-i18n/src/**"] },
+    "test": { "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/libs/spreadsheet-i18n/src/**"] },
+    "test:types": { "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/libs/spreadsheet-i18n/src/**"] }
+  }
+}

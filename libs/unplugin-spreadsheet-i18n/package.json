@@ -125,7 +125,7 @@
     }
   },
   "dependencies": {
-    "spreadsheet-i18n": "^0.3.14",
+    "spreadsheet-i18n": "^0.4.1",
     "unplugin": "^3.8.0"
   },
   "devDependencies": {
