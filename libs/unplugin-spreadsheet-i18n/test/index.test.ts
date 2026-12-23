@@ -25,6 +25,19 @@ it('converts a sheet relative to the Vite project root on build', async () => {
   }
 })
 
+it('includes the core fixes made in this workspace', async () => {
+  const root = mkdtempSync(join(tmpdir(), 'sheet-core-'))
+  try {
+    writeFileSync(join(root, 'index.html'), '<title>Fixture</title>')
+    writeFileSync(join(root, 'i18n.csv'), 'KEY,en\na,A\n// 5" screen\nb,B\n')
+    await build({ root, configFile: false, logLevel: 'silent', plugins: [spreadsheet()], build: { write: false } })
+    expect(JSON.parse(readFileSync(join(root, 'en.json'), 'utf8'))).toEqual({ a: 'A', b: 'B' })
+  }
+  finally {
+    rmSync(root, { recursive: true, force: true })
+  }
+})
+
 it.each([
   { include: undefined, file: 'i18n.csv', ignored: 'other.csv' },
   { include: '*.csv', file: 'messages.csv', ignored: 'excluded.csv' },

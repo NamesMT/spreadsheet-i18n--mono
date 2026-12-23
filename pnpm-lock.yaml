@@ -164,6 +164,7 @@ settings:
 
 overrides:
   ssic>spreadsheet-i18n: link:./libs/spreadsheet-i18n
+  unplugin-spreadsheet-i18n>spreadsheet-i18n: link:./libs/spreadsheet-i18n
   deep-equal: npm:@nolyfill/deep-equal@^1.0.44
   is-generator-function: npm:@nolyfill/is-generator-function@^1.0.44
   safe-buffer: npm:@nolyfill/safe-buffer@^1.0.44
@@ -297,8 +298,8 @@ importers:
         specifier: '*'
         version: 0.28.2
       spreadsheet-i18n:
-        specifier: ^0.3.14
-        version: 0.3.14
+        specifier: link:../spreadsheet-i18n
+        version: link:../spreadsheet-i18n
       unplugin:
         specifier: ^3.8.0
         version: 3.8.0(@farmfe/core@2.0.2(@types/node@22.20.8)(lightningcss@1.33.0)(supports-color@8.1.1)(terser@5.51.4))(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.4(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack@5.114.0(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35))
