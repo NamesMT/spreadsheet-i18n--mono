@@ -1,6 +1,19 @@
 # Changelog
 
 
+## unplugin-spreadsheet-i18n@0.5.1
+
+[compare changes](https://github.com/NamesMT/spreadsheet-i18n--mono/compare/unplugin-spreadsheet-i18n@0.5.0...unplugin-spreadsheet-i18n@0.5.1)
+
+### 🩹 Fixes
+
+- **unplugin-spreadsheet-i18n:** Use the 0.4 core so its fixes reach plugin users ([888900a](https://github.com/NamesMT/spreadsheet-i18n--mono/commit/888900a))
+- Stop endless webpack watch rebuilds and rebuild when a sheet changes ([67ae01c](https://github.com/NamesMT/spreadsheet-i18n--mono/commit/67ae01c))
+
+### ❤️ Contributors
+
+- Trung Dang ([@NamesMT](https://github.com/NamesMT))
+
 ## unplugin-spreadsheet-i18n@0.5.0
 
 [compare changes](https://github.com/NamesMT/spreadsheet-i18n--mono/compare/unplugin-spreadsheet-i18n@0.4.1...unplugin-spreadsheet-i18n@0.5.0)
