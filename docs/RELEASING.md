@@ -20,10 +20,10 @@ Per package, manual: **Actions → Release → Run workflow**. Only `release.yml
 pnpm install --frozen-lockfile
 node scripts/release-target.mjs "$PACKAGE" "$VERSION"   # -> $GITHUB_OUTPUT: path=, publish=
 pnpm run check                                         # turbo run check: lint + types + tests, whole workspace
-npx -y repo-release@latest --pkg="$PACKAGE" [-r "$VERSION" | --bump] --release --push [--publish]
+pnpm exec repo-release --pkg="$PACKAGE" [-r "$VERSION" | --bump] --release --push [--publish]
 ```
 
-- Job: checkout `fetch-depth: 0`, pnpm, Node 24, `npm i -g npm@latest` (trusted publishing needs npm >= 11.5.1), then the steps above; `concurrency: release`, `cancel-in-progress: false`; permissions `contents: write` + `id-token: write`.
+- Job: checkout `fetch-depth: 0`, pnpm, Node 24, with the npm bundled in Node (trusted publishing needs npm >= 11.5.1), then the steps above; `concurrency: release`, `cancel-in-progress: false`; permissions `contents: write` + `id-token: write`.
 - `release-target.mjs`: resolves packages with `pnpm -r list --depth -1 --json` (unknown name → error listing them), rejects a leading `v`, requires `\d+\.\d+\.\d+(-[0-9A-Z.-]+)?`, and requires the version to be greater than the one on disk. Emits `path=` and `publish=` (`false` when `"private": true`).
 - An explicit `version` goes to `-r` only; only a missing version adds `--bump`. `--bump`/`--release` are what write `package.json` and touch git.
 - `dry-run` with an empty `version` fails the job (repo-release would only prompt) — a dry run needs an explicit version.
