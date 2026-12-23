@@ -85,11 +85,57 @@ export function transformToI18n({
   return i18nObject
 }
 
+/**
+ * Returns the index after the record starting at `start`.
+ *
+ * Follows Papa's rules: a quote only opens a cell as its first character, and only closes it before a delimiter or line end.
+ * Papa reads on past any other quote; with `strict`, such a malformed or unclosed cell returns `undefined` instead.
+ */
+function findRecordEnd(csvString: string, start: number, delimiter: string, strict: boolean): number | undefined {
+  const isCellEnd = (index: number) => index >= csvString.length
+    || csvString.startsWith(delimiter, index)
+    || /^\r?\n/.test(csvString.slice(index, index + 2))
+
+  let index = start
+  let atCellStart = true
+  while (index < csvString.length) {
+    if (atCellStart && csvString[index] === '"') {
+      let closed = false
+      while (!closed) {
+        index = csvString.indexOf('"', index + 1)
+        if (index === -1)
+          return strict ? undefined : csvString.length
+        if (csvString[index + 1] === '"') {
+          index++
+          continue
+        }
+        let afterSpaces = index + 1
+        while (csvString[afterSpaces] === ' ')
+          afterSpaces++
+        closed = isCellEnd(afterSpaces)
+        if (closed)
+          index = afterSpaces
+        else if (strict)
+          return undefined
+      }
+    }
+
+    atCellStart = csvString.startsWith(delimiter, index)
+    if (atCellStart)
+      index += delimiter.length
+    else if (csvString[index++] === '\n')
+      return index
+  }
+  return csvString.length
+}
+
 interface FilterCommentRowsParams {
   csvString: string
   commentsConfig: ResolvedOptions['comments']
+  /** Auto-detected when omitted, like in `parseCsvData`. */
+  delimiter?: ResolvedOptions['delimiter']
 }
-export function filterCommentRows({ csvString, commentsConfig }: FilterCommentRowsParams): string {
+export function filterCommentRows({ csvString, commentsConfig, delimiter }: FilterCommentRowsParams): string {
   // If commentsConfig is explicitly false, or if it's an empty string or empty array (which are falsy but not `false`),
   // we should not attempt to filter comments.
   if (commentsConfig === false || (typeof commentsConfig === 'string' && commentsConfig === '') || (Array.isArray(commentsConfig) && commentsConfig.length === 0)) {
@@ -98,24 +144,26 @@ export function filterCommentRows({ csvString, commentsConfig }: FilterCommentRo
   // At this point, commentsConfig is a non-empty string or a non-empty array of strings.
   const commentRegexes = (Array.isArray(commentsConfig) ? commentsConfig : [commentsConfig])
     .map(comment => new RegExp(`^"?${comment.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`))
+  const isComment = (line: string) => commentRegexes.some(regex => regex.test(line))
 
-  // Splits on `\n` / `\r\n` outside quotes only, so a multi-line cell is never cut and each kept record keeps its own line ending.
+  const lines = csvString.split(/(?<=\n)/)
+  if (!lines.some(isComment))
+    return csvString
+
+  // Leave comment lines out of the detection, their text can hold other delimiters.
+  const sample = lines.filter(line => !isComment(line)).join('')
+  const resolvedDelimiter = Papa.parse(sample, { delimiter, preview: 1, skipEmptyLines: true }).meta.delimiter
+
   let output = ''
-  let recordStart = 0
-  let inQuotes = false
-  for (let i = 0; i <= csvString.length; i++) {
-    const char = csvString[i]
-    if (char === '"') {
-      inQuotes = !inQuotes
-      continue
-    }
-    if (i < csvString.length && (inQuotes || char !== '\n'))
-      continue
-
-    const record = csvString.slice(recordStart, i).replace(/\r$/, '')
-    if (!commentRegexes.some(regex => regex.test(record)))
-      output += csvString.slice(recordStart, i + 1)
-    recordStart = i + 1
+  let start = 0
+  while (start < csvString.length) {
+    const lineEnd = csvString.indexOf('\n', start) + 1 || csvString.length
+    const comment = isComment(csvString.slice(start, lineEnd))
+    // Free text in a comment can look like an unclosed cell: drop only its line then, never the rows after it.
+    const end = findRecordEnd(csvString, start, resolvedDelimiter, comment) ?? lineEnd
+    if (!comment)
+      output += csvString.slice(start, end)
+    start = end
   }
 
   return output
