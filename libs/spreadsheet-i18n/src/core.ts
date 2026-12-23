@@ -1,4 +1,6 @@
-import type { FilterPattern, Options, ProcessedSheetData, SpecialFileProcessedOutput } from './types'
+import type { FilterPattern, Options, ProcessedSheetData, ScanResult, SpecialFileProcessedOutput } from './types'
+import { existsSync } from 'node:fs'
+import { stat } from 'node:fs/promises'
 import { createFilter } from '@rollup/pluginutils'
 import { consola } from 'consola'
 import { defu } from 'defu'
@@ -203,19 +205,35 @@ interface ProcessSheetFileParams {
   cwd?: string
 }
 
-export async function processSheetFile({
+/** Converts one sheet and returns the absolute paths of the files written. */
+export async function processSheetFile(params: ProcessSheetFileParams): Promise<string[]> {
+  return (await convertSheet(params)).written
+}
+
+interface ConvertSheetResult {
+  written: string[]
+  /** Outputs that could not be written, or an empty list if the sheet could not be read. */
+  failed?: string[]
+  errors: Error[]
+}
+
+/** Converts one sheet. With `onlyOutputs`, no other output is written. */
+async function convertSheet({
   filePath,
   options,
   filter,
   cwd,
-}: ProcessSheetFileParams): Promise<void> {
+  onlyOutputs,
+}: ProcessSheetFileParams & { onlyOutputs?: string[] }): Promise<ConvertSheetResult> {
   cwd = cwd ? resolve(cwd) : resolve()
   const resolvedOptions = defu(options, defaultOptionsObject) as ResolvedOptions
 
   filter ??= createSheetFilter(options?.include, options?.exclude, cwd)
 
-  if (!filter(filePath))
-    return consola.debug(`[sheetI18n] Skipping: ${relative(cwd, filePath)}`)
+  if (!filter(filePath)) {
+    consola.debug(`[sheetI18n] Skipping: ${relative(cwd, filePath)}`)
+    return { written: [], errors: [] }
+  }
 
   const parsedPath = parse(filePath)
   consola.info(`[sheetI18n] Processing: ${relative(cwd, filePath)}`)
@@ -229,7 +247,7 @@ export async function processSheetFile({
     if (resolvedOptions.failOnError)
       throw new Error(message)
     consola.error(message)
-    return
+    return { written: [], errors: [new Error(message)] }
   }
 
   let fileContentString: string
@@ -241,8 +259,9 @@ export async function processSheetFile({
   catch (error: any) {
     if (resolvedOptions.failOnError)
       throw error
-    consola.error(`[sheetI18n] Error reading file ${filePath}: ${error.message}`)
-    return
+    const message = `[sheetI18n] Error reading file ${filePath}: ${error.message}`
+    consola.error(message)
+    return { written: [], failed: [], errors: [new Error(message, { cause: error })] }
   }
 
   const { i18nOutputs, specialOutputs } = processSheetContent({
@@ -252,7 +271,13 @@ export async function processSheetFile({
     cwd,
   })
 
+  const written: string[] = []
+  const failed: string[] = []
+  const errors: Error[] = []
+  const isSkipped = (outputPath: string) => onlyOutputs && !onlyOutputs.includes(outputPath)
   for (const { outputPath, data } of i18nOutputs) {
+    if (isSkipped(outputPath))
+      continue
     if (!data || Object.keys(data).length === 0) {
       consola.warn(`[sheetI18n] Empty content for ${outputPath}. Skipping file write.`)
       continue
@@ -265,27 +290,53 @@ export async function processSheetFile({
       else {
         await outputFile(outputPath, fileData, { encoding: 'utf8' })
       }
+      written.push(outputPath)
       consola.info(`[sheetI18n] Generated: ${relative(resolvedOptions.outDir ?? cwd, outputPath)}`)
     }
     catch (error: any) {
       if (resolvedOptions.failOnError)
         throw error
-      consola.error(`[sheetI18n] Error writing JSON output to ${outputPath}: ${error.message}`)
+      failed.push(outputPath)
+      const message = `[sheetI18n] Error writing JSON output to ${outputPath}: ${error.message}`
+      errors.push(new Error(`${message} (from ${filePath})`, { cause: error }))
+      consola.error(message)
     }
   }
 
   for (const { outputPath, content, type } of specialOutputs) {
+    if (isSkipped(outputPath))
+      continue
     try {
       const fileData: string = type === 'json' ? JSON.stringify(content, null, 2) : content as string
       await outputFile(outputPath, fileData, { encoding: 'utf8' })
+      written.push(outputPath)
       consola.info(`[sheetI18n] Generated (special): ${relative(resolvedOptions.outDir ?? cwd, outputPath)}`)
     }
     catch (error: any) {
       if (resolvedOptions.failOnError)
         throw error
-      consola.error(`[sheetI18n] Error writing special output to ${outputPath}: ${error.message}`)
+      failed.push(outputPath)
+      const message = `[sheetI18n] Error writing special output to ${outputPath}: ${error.message}`
+      errors.push(new Error(`${message} (from ${filePath})`, { cause: error }))
+      consola.error(message)
     }
   }
+
+  return { written, failed: failed.length > 0 ? failed : undefined, errors }
+}
+
+async function fingerprintSheets(files: string[]): Promise<ScanResult['sheets']> {
+  return Object.fromEntries(await Promise.all(files.map(async (file) => {
+    const stats = await stat(file).catch(() => undefined)
+    return [file, stats ? `${stats.mtimeMs}:${stats.size}` : '']
+  })))
+}
+
+function isUpToDate(previous: ScanResult, sheets: ScanResult['sheets']): boolean {
+  const files = Object.keys(sheets)
+  return files.length === Object.keys(previous.sheets).length
+    && files.every(file => sheets[file] === previous.sheets[file])
+    && previous.outputs.every(output => existsSync(output))
 }
 
 /**
@@ -293,11 +344,14 @@ export async function processSheetFile({
  *
  * @param options Options for processing, including include/exclude patterns.
  * @param cwd Sets the working directory for the scan and processing.
+ * @param previous The result of an earlier scan with the same options. If no sheet changed since and its outputs still
+ * exist, nothing is written: in watch mode, rewriting an imported output would start the next build. Only what failed is
+ * retried, and everything is converted again once some of it works.
  *
  * Note: this is slightly breaking with old `unplugin-sheet-i18n`, in which all files would always be scanned then filters applied,
  * now, if you specify some glob patterns, the initial scan will use those patterns, then regexp filters is applied afterwards.
  */
-export async function scanConvert(options?: Options, cwd?: string): Promise<void> {
+export async function scanConvert(options?: Options, cwd?: string, previous?: ScanResult): Promise<ScanResult> {
   cwd = cwd ? resolve(cwd) : resolve()
   const resolvedOptions = defu(options, defaultOptionsObject) as ResolvedOptions
 
@@ -310,7 +364,7 @@ export async function scanConvert(options?: Options, cwd?: string): Promise<void
   if (includeGlobs.length === 0 && includeRegexps.length === 0) {
     // This case implies that the default include regex was overridden with an empty pattern.
     consola.warn('[sheetI18n] No include patterns specified (neither globs nor RegExps). Nothing to process.')
-    return
+    return { sheets: {}, outputs: [], failed: {}, errors: [] }
   }
 
   // Build the filter once, with `cwd` as the resolution base, and reuse it both for
@@ -336,23 +390,46 @@ export async function scanConvert(options?: Options, cwd?: string): Promise<void
   catch (error: any) {
     if (resolvedOptions.failOnError)
       throw error
-    consola.error(`[sheetI18n] Error during globbing: ${error.message}`)
-    return // Stop if globbing fails
+    const message = `[sheetI18n] Error during globbing: ${error.message}`
+    consola.error(message)
+    return { sheets: {}, outputs: [], failed: {}, errors: [new Error(message, { cause: error })] } // Stop if globbing fails
   }
 
   const filteredFiles = files.filter(filter)
 
   if (filteredFiles.length === 0) {
     consola.info('[sheetI18n] No files matched the specified patterns after all filters.')
-    return
+    return { sheets: {}, outputs: [], failed: {}, errors: [] }
+  }
+
+  // Taken before reading, so an edit made during the conversion counts as a change next time.
+  const sheets = await fingerprintSheets(filteredFiles)
+  if (previous && isUpToDate(previous, sheets)) {
+    let recovered = false
+    for (const [filePath, onlyOutputs] of Object.entries(previous.failed)) {
+      const { written, failed } = await convertSheet({ filePath, options: resolvedOptions, cwd, filter, onlyOutputs })
+      recovered ||= written.length > 0 || !failed
+    }
+    if (!recovered) {
+      consola.debug('[sheetI18n] No sheet changed since the previous scan.')
+      return previous
+    }
   }
 
   consola.info(`[sheetI18n] Found ${filteredFiles.length} files to process.`)
 
+  const outputs = new Set<string>()
+  const failures: ScanResult['failed'] = {}
+  const allErrors: Error[] = []
   for (const filePath of filteredFiles) {
     // processSheetFile expects absolute paths for filePath, and cwd for relative logging
-    await processSheetFile({ filePath, options: resolvedOptions, cwd, filter })
+    const { written, failed, errors } = await convertSheet({ filePath, options: resolvedOptions, cwd, filter })
+    allErrors.push(...errors)
+    written.forEach(output => outputs.add(output))
+    if (failed)
+      failures[filePath] = failed
   }
 
   consola.info('[sheetI18n] Scan and convert finished.')
+  return { sheets, outputs: [...outputs], failed: failures, errors: allErrors }
 }

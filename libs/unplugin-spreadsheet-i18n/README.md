@@ -34,6 +34,12 @@ Use Node.js 20.19+ on the 20.x line or Node.js 22.12 and newer. The Nuxt adapter
 
 Vite hot updates use the same sheet selection as the initial build. By default, only `i18n.csv`, `i18n.dsv` and `i18n.tsv` are converted. Set `include` to a glob such as `locales/*.csv` to select other names. Glob and regular expression filters use paths relative to the Vite project root.
 
+Watch builds in Vite, Rollup and webpack also rebuild when a matched sheet changes. A new sheet is picked up on the next rebuild. esbuild's watch mode does not react to sheet edits.
+
+With `failOnError`, the plugin converts the sheets it can, then fails the build and lists every failure. Vite and Rollup watch recover on the next sheet edit.
+
+In webpack watch, leave `failOnError` off. With it on, webpack stops watching after a failed conversion, for example of a half-written file, and must be restarted.
+
 ### Install package
 
 ```sh
