@@ -1,6 +1,21 @@
 # Changelog
 
 
+## spreadsheet-i18n@0.4.1
+
+[compare changes](https://github.com/NamesMT/spreadsheet-i18n--mono/compare/spreadsheet-i18n@0.4.0...spreadsheet-i18n@0.4.1)
+
+### 🩹 Fixes
+
+- **spreadsheet-i18n:** Retain zero and false when transforming records ([63c3948](https://github.com/NamesMT/spreadsheet-i18n--mono/commit/63c3948))
+- **spreadsheet-i18n:** Read XLSX buffers without racing global filesystem setup ([c86c680](https://github.com/NamesMT/spreadsheet-i18n--mono/commit/c86c680))
+- **spreadsheet-i18n:** Keep rows after a comment or cell with a literal double quote ([2c775b7](https://github.com/NamesMT/spreadsheet-i18n--mono/commit/2c775b7))
+- Stop endless webpack watch rebuilds and rebuild when a sheet changes ([67ae01c](https://github.com/NamesMT/spreadsheet-i18n--mono/commit/67ae01c))
+
+### ❤️ Contributors
+
+- Trung Dang ([@NamesMT](https://github.com/NamesMT))
+
 ## spreadsheet-i18n@0.4.0
 
 [compare changes](https://github.com/NamesMT/spreadsheet-i18n--mono/compare/spreadsheet-i18n@0.3.14...spreadsheet-i18n@0.4.0)
