@@ -14,7 +14,7 @@
 
 ## Build-time integration (`unplugin-spreadsheet-i18n`)
 
-- `buildStart` calls `scanConvert(options, cwd)`; Vite additionally calls `processSheetFile` from `handleHotUpdate`.
+- `buildStart` calls `scanConvert(options, cwd, lastScan)` and watches the matched sheets, except on esbuild. A rebuild converts again only if a sheet changed or an output is missing, otherwise writing the JSON would trigger the next rebuild. Failed reads and writes are retried on every rebuild. Vite additionally calls `processSheetFile` from `handleHotUpdate`.
 - `cwd` starts as `resolve()` (`process.cwd()`) and Vite's `configResolved` replaces it with `config.root`.
 - Hot updates pass the scan's default include pattern to `processSheetFile` when none is specified. Core resolves both glob and regex filters relative to Vite's root. Mixed includes require both a matching glob and a matching regex.
 - Options come from `spreadsheet-i18n`; `nuxt.ts` registers the Vite and Webpack plugins, `astro.ts` pushes the Vite plugin, the rest are `createXPlugin(unpluginFactory)` one-liners.

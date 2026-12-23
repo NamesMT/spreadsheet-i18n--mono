@@ -189,6 +189,17 @@ export interface Options {
   fileProcessorClean?: boolean
 }
 
+export interface ScanResult {
+  /** Absolute path of each matched sheet, with a fingerprint that changes when the file does. */
+  sheets: Record<string, string>
+  /** Absolute path of each file written. */
+  outputs: string[]
+  /** Sheets that failed, each with the outputs that could not be written, or none if the sheet could not be read. */
+  failed: Record<string, string[]>
+  /** Everything that `failOnError` would reject on, each naming its file, with the original error as `cause`. */
+  errors: Error[]
+}
+
 export interface ProcessedSheetData {
   locale: string
   data: Record<string, any>
