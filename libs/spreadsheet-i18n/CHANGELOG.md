@@ -1,6 +1,18 @@
 # Changelog
 
 
+## spreadsheet-i18n@0.4.2
+
+[compare changes](https://github.com/NamesMT/spreadsheet-i18n--mono/compare/spreadsheet-i18n@0.4.1...spreadsheet-i18n@0.4.2)
+
+### 🩹 Fixes
+
+- **spreadsheet-i18n:** Stop nested sheet keys from changing Object.prototype ([a9276b8](https://github.com/NamesMT/spreadsheet-i18n--mono/commit/a9276b8))
+
+### ❤️ Contributors
+
+- Trung Dang ([@NamesMT](https://github.com/NamesMT))
+
 ## spreadsheet-i18n@0.4.1
 
 [compare changes](https://github.com/NamesMT/spreadsheet-i18n--mono/compare/spreadsheet-i18n@0.4.0...spreadsheet-i18n@0.4.1)
