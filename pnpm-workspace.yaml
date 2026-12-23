@@ -20,4 +20,8 @@ allowBuilds:
   simple-git-hooks: true
   unrs-resolver: true
   vue-demi: true
-minimumReleaseAge: 0
+# New versions wait a day (pnpm default), except our own packages.
+minimumReleaseAgeExclude:
+  - '@namesmt/*'
+  - repo-release
+  - spreadsheet-i18n
