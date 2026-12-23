@@ -63,7 +63,7 @@
   },
   "devDependencies": {
     "@local/tsconfig": "workspace:*",
-    "@namesmt/utils": "^0.5.21",
+    "@namesmt/utils": "^0.5.23",
     "@rollup/pluginutils": "^5.6.1",
     "@types/papaparse": "^5.5.3",
     "@vitest/coverage-v8": "^4.1.12",

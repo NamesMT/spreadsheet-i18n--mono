@@ -163,12 +163,12 @@ settings:
   excludeLinksFromLockfile: false
 
 overrides:
-  ssic>spreadsheet-i18n: link:./libs/spreadsheet-i18n
-  unplugin-spreadsheet-i18n>spreadsheet-i18n: link:./libs/spreadsheet-i18n
   deep-equal: npm:@nolyfill/deep-equal@^1.0.44
   is-generator-function: npm:@nolyfill/is-generator-function@^1.0.44
   safe-buffer: npm:@nolyfill/safe-buffer@^1.0.44
   safer-buffer: npm:@nolyfill/safer-buffer@^1.0.44
+  ssic>spreadsheet-i18n: link:./libs/spreadsheet-i18n
+  unplugin-spreadsheet-i18n>spreadsheet-i18n: link:./libs/spreadsheet-i18n
 
 importers:
 
@@ -188,8 +188,8 @@ importers:
         specifier: 1.11.4
         version: 1.11.4
       '@namesmt/utils':
-        specifier: ^0.5.21
-        version: 0.5.21
+        specifier: ^0.5.23
+        version: 0.5.23
       '@types/node':
         specifier: ^22.20.8
         version: 22.20.8
@@ -243,8 +243,8 @@ importers:
         specifier: workspace:*
         version: link:../../locals/tsconfig
       '@namesmt/utils':
-        specifier: ^0.5.21
-        version: 0.5.21
+        specifier: ^0.5.23
+        version: 0.5.23
       '@rollup/pluginutils':
         specifier: ^5.6.1
         version: 5.6.1(rollup@4.71.1)
@@ -277,8 +277,8 @@ importers:
         specifier: workspace:*
         version: link:../../locals/tsconfig
       '@namesmt/utils':
-        specifier: ^0.5.21
-        version: 0.5.21
+        specifier: ^0.5.23
+        version: 0.5.23
       '@vitest/coverage-v8':
         specifier: ^4.1.12
         version: 4.1.12(vitest@4.1.12)
@@ -1036,8 +1036,8 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@namesmt/utils@0.5.21':
-    resolution: {integrity: sha512-NGter5A6SAQVsRzbt13Dmfoy+eXgDeYwbfZ9WHOTcMReqaLJ8K05GCkwlg2QKTgvga/zd5dK/qKelPHavBz/pg==}
+  '@namesmt/utils@0.5.23':
+    resolution: {integrity: sha512-s6/vfJPzDSlx+bHSCkSly0eit05oLG6Z1lNeGA7+c4Wd5W8YbSLr59xUdRoVcqGCoSDdFsifexFhx3IsecZWQw==}
     engines: {node: '>=22.0.0'}
 
   '@noble/ciphers@1.3.0':
@@ -4402,7 +4402,7 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.3
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@namesmt/utils@0.5.21':
+  '@namesmt/utils@0.5.23':
     dependencies:
       '@antfu/utils': 9.3.0
       dequal: 2.0.3
