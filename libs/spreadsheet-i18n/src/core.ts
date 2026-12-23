@@ -86,7 +86,7 @@ export function processSheetContent({
   const resolvedOptions = defu(options, defaultOptionsObject) as ResolvedOptions
   const parsedPath = parse(filePath)
 
-  const csvStringAfterComments = filterCommentRows({ csvString: fileContent, commentsConfig: resolvedOptions.comments })
+  const csvStringAfterComments = filterCommentRows({ csvString: fileContent, commentsConfig: resolvedOptions.comments, delimiter: resolvedOptions.delimiter })
   const { data: parsedRows, meta: parseMeta } = parseCsvData({ csvString: csvStringAfterComments, delimiter: resolvedOptions.delimiter, logName: filePath })
 
   const detectedLocales = (parseMeta?.fields || []).filter((field: string) => field.match(resolvedOptions.localesMatcher))
